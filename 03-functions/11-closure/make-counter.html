@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sandbox</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 閉包 (Closure)</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    function makeCounter() {
+      let count = 0;
+      return function () {
+        // closure: 這個函數會記住它被創建時所在的作用域 (scope)，因此它可以訪問並修改 count 變數，即使 outer 函數已經執行完畢
+        count++;
+        console.log(count);
+      };
+    }
+    // 仔細看，每次呼叫 makeCounter() 都會傳回一個新的函數，
+    // 這個函數都會形成一個新的 closure (閉包)，並且有自己的 count 變數，這些 count 變數互不干擾
+
+    let counterA = makeCounter();
+    console.log("type of counterA:", typeof counterA); // "function"
+
+    console.log("counterA 呼叫: ", counterA()); // 1
+    console.log("counterA 呼叫: ", counterA()); // 2
+    console.log("counterA 呼叫: ", counterA()); // 3
+    console.log('');
+
+    let counterB = makeCounter();
+    console.log("counterB 呼叫: ", counterB()); // 1，counterB 是另一個 closure (閉包)，有自己的 count 變數
+    console.log("counterB 呼叫: ", counterB()); // 2
+    console.log("counterB 呼叫: ", counterB()); // 3
+  </script>
+
+</body>
+
+</html>

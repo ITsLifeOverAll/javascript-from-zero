@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - !! 運算</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+  
+  <script>
+    let value = 0;
+    console.log('!value:', !value);    // true, 因為 0 是 falsy 值，not 後為 true
+
+    // !! 的使用, 在 JS 世界中是常見的操作 - 將值轉換為布林值
+    // 否定的否定，就是將值轉換為布林值，這在條件判斷中非常有用
+    // 可以當做 Boolean() 函數的簡寫，將任何值轉換為布林值，大家反而更習慣使用 !! 來進行這種轉換，因為它更簡潔
+    
+    console.log('!!0:', !!0);                 // false, 因為 0 是 falsy 值
+    console.log('!!1:', !!1);                 // true, 因為 1 是 truthy 值
+    console.log('Boolean(0):', Boolean(0));   // false, 使用 Boolean() 函數轉換 0 為布林值
+    console.log('Boolean(1):', Boolean(1));   // true, 使用 Boolean() 函數轉換 1 為布林值
+    console.log('');
+    
+    console.log('!!"":', !!"");                 // false, 因為空字符串是 falsy 值
+    console.log('!!"hello":', !!"hello");       // true, 因為非空字符串是 truthy 值
+    
+    console.log('!!null:', !!null);             // false, 因為 null 是 falsy 值
+    console.log('!!undefined:', !!undefined);   // false, 因為 undefined 是 falsy 值
+    console.log('');
+
+    let what = "hello";
+    if (what) console.log(what);
+    if (!what) console.log(`what: ${what}`);  // 不會執行，因為 what 是 truthy 值
+    if (!!what) console.log(`!!what: ${what}`); // 會執行，因為 !!what 是 true
+
+  </script>
+</body>
+
+</html>

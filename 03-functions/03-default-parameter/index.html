@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 參數與傳回值</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    function greet1(name, age) {
+      console.log(`Hello, ${name}! You are ${age} years old.`);
+    }
+    greet1("Alice", 25);    // Hello, Alice! You are 25 years old.
+    greet1("Bob");          // Hello, Bob! You are undefined years old.
+    greet1();               // Hello, undefined! You are undefined years old.
+
+    function greet2(name = "Jane", age) {
+      console.log(`Hello, ${name}! You are ${age} years old.`);
+    }
+    greet2("Alice", 25);    // Hello, Alice! You are 25 years old.
+    greet2("Bob");          // Hello, Bob! You are undefined years old.
+    greet2();               // Hello, Jane! You are undefined years old.
+
+    function greet3(name = "Jane", age = 30, gender) {
+      console.log(`Hello, ${name}! You are ${age} years old.`);
+      if (!!gender) {
+        let genderText = gender === 1 ? "男性" : "女性";
+        console.log(`你是 ${genderText}`);
+      }
+      else {
+        // 由電腦以亂數猜測性別，1 代表男性，2 代表女性
+        let randomGender = Math.random() < 0.5 ? 1 : 2
+        let genderText = randomGender === 1 ? "男性" : "女性";
+        console.log(`你沒有提供性別資訊，電腦猜測你是 ${genderText}`);
+      }
+    }
+    greet3("Alice", 25, 2);    // Hello, Alice! You are 25 years old. 你是 女性
+    greet3("Bob");              // Hello, Bob! You are 30 years old. 你沒有提供性別資訊，電腦猜測你是 男性 (或 女性)
+    greet3();                   // Hello, Jane! You are 30 years old. 你沒有提供性別資訊，電腦猜測你是 男性 (或 女性)
+  </script>
+</body>
+
+</html>

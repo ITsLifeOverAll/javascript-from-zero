@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 型別轉換 (Type Conversion)</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+  
+  <script>
+    // JS 會努力自動轉型，使敍述能夠繼續執行，這就是所謂的「隱式轉型 (implicit conversion)」
+    console.log('5' + 10);      // "510", 因為 + 運算子在遇到字串時會將其他值轉換為字串
+    console.log('5' - 10);      // -5, 因為 - 運算子在遇到字串時會將其轉換為數字，如果轉換失敗則會得到 NaN
+    console.log('5' * 10);      // 50, 因為 * 運算子在遇到字串時會將其轉換為數字，如果轉換失敗則會得到 NaN
+
+    console.log('5' + true);    // "5true", 因為 true 會被轉換為字串 "true"
+    console.log('5' - true);    // 4, 因為 true 會被轉換為數字 1
+    console.log('5' * true);    // 5, 因為 true 會被轉換為數字 1
+    console.log('5' + null);    // "5null", 因為 null 會被轉換為字串 "null"
+    console.log('5' - null);    // 5, 因為 null 會被轉換為數字 0
+    console.log('5' * null);    // 0, 因為 null 會被轉換為數字 0
+
+    // 類似地，當我們使用 Number()、String()、Boolean() 等函式進行顯式轉型 (explicit conversion) 時，
+    // 也會根據不同的輸入值得到不同的結果
+    console.log(Number("123"));       // 123
+    console.log(Number("19.99"));     // 19.99
+    console.log(Number("19.99px"));   // NaN, 因為 "19.99px" 中有非數字的部分，Number 轉換失敗
+    console.log(Number(true));        // 1
+    console.log(Number(false));       // 0
+    console.log(Number(null));        // 0
+    console.log(Number(undefined));   // NaN, 因為 undefined 不能被轉換為數字
+
+    console.log(String(123));         // "123"
+    console.log(String(true));        // "true"
+    console.log(String(false));       // "false"
+    console.log(String(null));        // "null"
+    console.log(String(undefined));   // "undefined"
+    console.log(String({}));          // "[object Object]", 因為物件會被轉換為字串 "[object Object]"
+    console.log(String([]));          // "", 因為空陣列會被轉換為空字串 ""
+    console.log(String([1, 2, 3]));   // "1,2,3", 因為陣列會被轉換為由元素組成的字串，元素之間用逗號分隔
+
+    console.log(Boolean(""));         // false, 因為空字串被視為 falsy 值
+    console.log(Boolean("hello"));    // true, 因為非空字串被視為 truthy 值
+    console.log(Boolean(0));          // false, 因為 0 被視為 falsy 值
+    console.log(Boolean(1));          // true, 因為非零數字被視為 truthy 值
+    console.log(Boolean(-1));         // true, 因為非零數字被視為 truthy 值
+    console.log(Boolean(null));       // false, 因為 null 被視為 falsy值
+    console.log(Boolean(undefined));  // false, 因為 undefined 被視為 falsy值
+
+    // 另外，還有一些函式可以用來進行更特定的轉型，例如 parseInt() 和 parseFloat() 可以將字串轉換為整數和浮點數
+    console.log(parseInt("19.99"));     // 19, 因為 parseInt 會從字串開頭開始解析，直到遇到非數字的部分才停止
+    console.log(parseInt("19.99px"));   // 19, 因為 parseInt 會從字串開頭開始解析，直到遇到非數字的部分才停止
+    console.log(parseFloat("19.99"));   // 19.99, 因為 parseFloat 會從字串開頭開始解析，直到遇到非數字的部分才停止
+    console.log(parseFloat("19.99px")); // 19.99, 因為 parseFloat 會從字串開頭開始解析，直到遇到非數字的部分才停止
+  </script>
+</body>
+
+</html>

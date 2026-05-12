@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - forEach</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    const numbers = [1, 2, 3, 4, 5];
+
+    // 使用 forEach 方法來巡覽陣列，它需要一個 callback 函數作為參數
+    // callback 例：傳入一個參數，代表陣列中的每個元素值
+    numbers.forEach((number) => {
+      console.log(`Value * 2: ${number * 2}`);
+    });
+    console.log('---');
+
+    // callback 中傳入二個參數：元素值、索引
+    console.log('Using forEach:');
+    numbers.forEach((number, index) => {
+      console.log(`Index: ${index}, Value: ${number}`);
+    });
+    console.log('---');
+
+    // callback 中傳三個參數：元素值、索引、原陣列，此時，可以修改原陣列的內容
+    numbers.forEach((number, index, arr) => {
+      arr[index] = number * 2;
+    });
+
+    console.log(numbers); // [2, 4, 6, 8, 10]
+
+    // forEach 不會返回新的陣列 (沒有傳回值)，它只是對每個元素執行一次提供的函數
+    const result = numbers.forEach(number => number * 2);
+    console.log('Result of forEach:', result);    // undefined
+
+  </script>
+</body>
+
+</html>

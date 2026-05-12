@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 箭頭函數 (Arrow Function, Lambda)</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    // 函數表達式 (Function Expression) 是將一個「函數」賦值給一個變數
+    const add = function (a, b) {
+      return a + b;
+    };
+    console.log("add(2, 3): ", add(2, 3));    // add(2, 3): 5
+
+    // 箭頭函數 (Arrow Function) 是 ES6 引入的一種更簡潔的函數定義方式，使用 => 符號來定義函數
+    // 可以跟傳統函數表達式 (Function Expression) 一樣，定義 "匿名函數" 並賦值給變數
+    const substract = (a, b) => {
+      return a - b;
+    };
+
+    console.log("substract(2, 3): ", substract(2, 3));    // substract(2, 3): -1
+    console.log('typeof substract: ', typeof substract);    // typeof substract: function
+
+    // 如果函數體只有一行且是返回值，可以省略大括號和 return 關鍵字
+    const multiply = (a, b) => a * b;
+
+    console.log("multiply(4, 5): ", multiply(4, 5));    // multiply(4, 5): 20
+
+    // 注意：此處的 multiply 是函數本身，而不是函數的執行結果，所以會輸出函數的定義
+    console.log("multiply(4, 5): ", multiply);
+
+    // 箭頭函數還有一個重要的特點是它不會有自己的 this 值，this 的值會從外部作用域繼承而來，
+    // 這在某些情況下非常有用，例如在回調函數中使用 this
+    // 屬於進階功能，我們下一個課程再做詳細介紹
+
+  </script>
+</body>
+
+</html>

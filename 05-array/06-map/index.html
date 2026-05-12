@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - map</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    const numbers = [1, 2, 3, 4, 5];
+
+    // map 方法會返回一個新的陣列，包含對原陣列中的每個元素執行提供的函數後返回的結果
+    const mappedNumbers = numbers.map(number => number * 2);
+    console.log('Mapped numbers:', mappedNumbers); // Mapped numbers: [2, 4, 6, 8, 10]
+
+    // map 不會修改原陣列
+    console.log('Original numbers:', numbers); // Original numbers: [1, 2, 3, 4, 5]
+
+    // 即使元素是物件，使用 map 可以對每個元素進行轉換
+    // 這是最常用的情況之一：從一個物件陣列中提取特定的屬性值，形成一個新的陣列
+    const products = [
+      { name: 'Laptop', price: 30000 },
+      { name: 'Mouse', price: 800 },
+      { name: 'Keyboard', price: 1500 }
+    ];
+    const productNames = products.map(p => p.name);
+    console.log(productNames); // ['Laptop', 'Mouse', 'Keyboard']
+
+    // 經常，我們會利用 map 創建新的物件 (新的資料結構)，而不是簡單地轉換值
+    const discountedProducts = products.map(p => ({
+      name: p.name,
+      price: p.price * 0.9 // 打九折
+    }));
+    console.log('Discounted products:');
+    console.log(discountedProducts);
+
+
+    // map 方法也支持傳入索引和原陣列作為參數
+    const withIndex = numbers.map((number, index) => `${index}: ${number}`);
+    console.log(withIndex); // ['0: 1', '1: 2', '2: 3', '3: 4', '4: 5']
+  </script>
+</body>
+
+</html>

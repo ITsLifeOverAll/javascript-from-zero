@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 值與參考型別的差別</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    // 在 JavaScript 中，
+    // 基本型別（Primitive Types）是以值（Value）的方式儲存和傳遞的
+    // 而物件（Object）則是以參考（Reference）的方式儲存和傳遞的。可想像成記憶體位址。
+    // 基本型別包括：undefined、null、boolean、number、string、symbol 和 bigint。
+    // 物件則包括：Object、Array、Function 等。
+
+    // 基本型別的例子 (值型別)
+    let a = 10;
+    let b = a;      // b 是 a 的值的複製，兩者互不影響
+    console.log(a); // 10
+    console.log(b); // 10
+
+    a = 20; // 修改 a 的值，不會影響 b
+    console.log(a); // 20
+    console.log(b); // 10
+
+    // 物件的例子 (參考型別)
+    let obj1 = { name: "Alice" };
+    let obj2 = obj1;      // obj2 是 obj1 的參考，兩者指向同一個物件
+    console.log(JSON.stringify(obj1));    // { name: 'Alice' }
+    console.log(JSON.stringify(obj2));    // { name: 'Alice' }
+
+    obj1.name = "Bob";    // 修改 obj1 的屬性，會影響 obj2
+    console.log(JSON.stringify(obj1));    // { name: 'Bob' }
+    console.log(JSON.stringify(obj2));    // { name: 'Bob' }
+  </script>
+</body>
+
+</html>

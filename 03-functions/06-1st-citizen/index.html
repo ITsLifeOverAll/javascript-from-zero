@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 函數是一等公民 (First-Class Citizen)</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    // 函數可以被指派給變數，這意味著函數是一等公民 (First-Class Citizen)，可以像其他資料類型一樣被使用
+    function sayHello() {
+      console.log("Hello");
+    }
+
+    // 將 sayHello 函數設值給變數 f，注意這裡沒有使用括號 ()，因為我們不是呼叫 sayHello 函數，而是將函數本身作為值賦給 f
+    let f = sayHello;
+
+    f(); // Hello
+
+    // 函數也可以作為參數傳遞給其他函數
+    function callFunction(func) {
+      console.log("準備呼叫傳入的函數...");
+      func(); // 呼叫傳入的函數
+      console.log("函數已呼叫完成。");
+    }
+    
+    callFunction(sayHello);       // 呼叫傳入的函數... Hello 函數已呼叫完成。
+
+    // 經常，我們會傳遞箭頭函數 (Arrow Function) 給其他函數使用
+    callFunction(
+      () => {
+        console.log("箭頭函數被呼叫了!");
+      }
+    ); 
+
+    // 為了簡潔, 寫法通常是這樣子
+    callFunction(() => console.log("箭頭函數被呼叫了!"));
+
+  </script>
+</body>
+
+</html>

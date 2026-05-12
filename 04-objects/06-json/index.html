@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - JSON (JavaScript Object Notation)</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script type="module">
+    import { person } from "./person.js";
+
+    console.log('person: ', person);    // { name: 'John', age: 30, isMarried: false }
+    // console.log('student: ', student)
+
+    // JSON（JavaScript Object Notation）是一種輕量級的資料交換格式，基於 JavaScript 的物件語法，但獨立於程式語言。
+    // 它使用鍵值對的形式來表示資料結構，並且可以被多種程式語言解析和生成。
+    // JSON 的主要用途是用於在網路上傳輸資料，特別是在前端和後端之間交換資料。它的格式簡潔、易於閱讀和編寫，並且具有良好的可擴展性。
+    
+    // JSON 的格式要求：
+    // 1. 鍵必須是字串，並且必須使用雙引號括起來。
+    // 2. 值可以是字串、數字、布林值、null、陣列或物件。
+    // 3. JSON 不允許使用函數、日期或其他 JavaScript 特殊類型。
+    // 4. JSON 不允許使用註釋。
+    // 5. JSON 不允許使用未定義的值。
+    // 在 JavaScript 中，我們可以使用 JSON.parse() 方法將 JSON 字符串解析為 JavaScript 物件，或者使用 JSON.stringify() 方法將 JavaScript 物件轉換為 JSON 字符串。
+
+    let jsonString = '{"name": "Jerry", "age": 40, "isMarried": true}';
+    console.log('jsonString: ', jsonString)
+
+    let jsonObject = JSON.parse(jsonString);
+    console.log(jsonObject);        // { name: 'Jerry', age: 40, isMarried: true }
+
+    let jsonStringified = JSON.stringify(jsonObject);
+    console.log(jsonStringified);   // '{"name":"Jerry","age":40,"isMarried":true}'
+
+  </script>
+</body>
+
+</html>

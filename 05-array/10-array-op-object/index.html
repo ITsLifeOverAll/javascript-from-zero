@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 以陣列操作物件資料</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    const key1 = 'apple';
+    const key2 = 'banana';
+
+    const obj = {}
+
+    // 使用變數作為 key，動態地為物件添加屬性
+    obj[key1] = 10;
+    obj[key2] = 20;
+    console.log(obj);     // { apple: 10, banana: 20 }
+
+    // 附帶一提： 瀏覽器 console 是使用物件引用，
+    // 所以直接輸出物件時，如果後續修改了物件的內容，console 中顯示的內容也會更新。
+    console.log({ ...obj });   // { apple: 10, banana: 20 }
+    console.log(JSON.stringify({ ...obj }));   // { apple: 10, banana: 20 }
+    
+    // 比較: 如果 key 是變數，就不能用點語法
+    const fruit = "cherry";
+    
+    // obj.fruit = 20;  // ❌ 這會建立 fruit 屬性
+    obj[fruit] = 20;    // ✅ 正確
+    
+    obj["orange"] = 30;
+
+    console.log("after adding cherry and orange:", obj);  // { apple: 10, banana: 20, cherry: 20, orange: 30 }
+
+    // 使用 Object.keys() 方法獲取物件的所有鍵 (陣列)，然後使用 forEach 來巡訪這些 key，並透過 obj[key] 來獲取對應的值
+    Object.keys(obj).forEach(key => {
+      console.log(`Key: ${key}, Value: ${obj[key]}`);
+    });
+
+    // 可以使用 Object.values() 方法獲取物件的所有值 (陣列)，然後使用 forEach 來遍歷這些值
+    Object.values(obj).forEach(value => {
+      console.log(`Value: ${value}`);
+    });
+
+  </script>
+</body>
+
+</html>

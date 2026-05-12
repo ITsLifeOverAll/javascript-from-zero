@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - JS 內建型別基本介紹</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+  
+  <script>
+    let obj = { name: "Alice", age: 30 };
+    const list = [1, 2, 3, 4, 5];
+    function greet() {
+      return "Hello!";
+    }
+
+    console.log('Type of 123:', typeof 123);
+    console.log('Type of "hello":', typeof "hello");
+    console.log('Type of true:', typeof true);
+    console.log('Type of null:', typeof null);   // 注意：typeof null 會返回 "object"，這是 JavaScript 的一個歷史遺留問題
+    console.log('Type of undefined:', typeof undefined);
+    console.log('Type of []:', typeof []);                  // 注意：typeof [] 會返回 "object"，因為陣列在 JavaScript 中也是一種物件
+    console.log('is list an array?', Array.isArray(list));  // 使用 Array.isArray() 來檢查是否為陣列
+    console.log('Type of obj:', typeof obj);
+    console.log('Type of greet:', typeof greet);
+
+    console.log('typeof null === "object":', typeof null === "object");  // 這是 JavaScript 的一個歷史遺留問題，null 被誤認為是 object
+  </script>
+</body>
+
+</html>

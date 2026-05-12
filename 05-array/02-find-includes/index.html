@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - find & includes</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    const numbers = [1, 2, 3, 4, 5];
+
+    // find 方法會返回陣列中第一個符合條件的元素值，如果沒有找到則返回 undefined
+    const foundNumber = numbers.find(number => number > 3);
+    console.log('Found number:', foundNumber); // Found number: 4
+
+    // 即使元素是物件，使用 find 可以找到符合條件的元素
+    const users = [
+      { id: 1, name: 'John' },
+      { id: 2, name: 'Mary' },
+      { id: 3, name: 'Bob' }
+    ];
+
+    const user = users.find(u => u.id === 2);
+    console.log(user);    // { id: 2, name: 'Mary' }
+    console.log('');
+
+    // includes 方法會檢查陣列是否包含特定的元素值，返回 true 或 false
+    const hasThree = numbers.includes(3);
+    console.log('Includes 3:', hasThree); // Includes 3: true
+
+    const hasTen = numbers.includes(10);
+    console.log('Includes 10:', hasTen); // Includes 10: false
+
+    const fruits = ['apple', 'banana', 'cherry', 'watermelon', 'grape'];
+    const hasCherry = fruits.includes('cherry');
+    console.log('Includes cherry:', hasCherry);     // Includes cherry: true
+  </script>
+</body>
+
+</html>

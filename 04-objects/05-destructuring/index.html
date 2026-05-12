@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 解構賦值 (Destructuring)</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script type="module">
+    // 解構賦值（Destructuring）是 ES6 引入的一種語法，允許我們從陣列或物件中提取值，並將它們賦值給變數。
+    // 這使得我們可以更簡潔地從複雜的資料結構中提取所需的值。
+
+    // 陣列解構賦值
+    let arr = [1, 2, 3];
+    let [a, b, c] = arr;
+    console.log(a); // 1
+    console.log(b); // 2
+    console.log(c); // 3
+
+    arr[0] = 10;      // 修改陣列中的值
+    console.log(a);   // 解構賦值後 a 的值不會隨著陣列的修改而改變，因為 a 是一個獨立的變數
+
+    // 物件解構賦值
+    let person = {
+      name: "John",
+      age: 30,
+      isMarried: false
+    };
+
+    let { name, age, isMarried } = person;
+    console.log(name); // John
+    console.log(age); // 30
+    console.log(isMarried); // false
+
+    person.name = "Jane";   // 修改物件中的值
+    console.log(name);      // 解構賦值後的變數 name 是獨立的，原物件的更改，不會影響 name 的值
+
+    let { name: personName, age: personAge, gender = 1 } = person; // 可以使用不同的變數名稱來接收解構賦值
+    console.log(personName);    // Jane
+    console.log(personAge);     // 30
+    console.log(gender);        // 1
+  </script>
+</body>
+
+</html>

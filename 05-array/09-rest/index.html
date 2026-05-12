@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - rest (...) 剩餘參數</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    // rest 運算子允許我們將不確定數量的參數收集到一個陣列中 (收集)
+    function sum(...numbers) {
+      return numbers.reduce(
+        (total, num) => total + num,   // reducer function
+        0                              // 初始值為 0
+      );
+    }
+
+    console.log(sum(1, 2, 3));  // 6
+    console.log(sum(4, 5));     // 9
+    console.log(sum());         // 0
+
+    // rest 參數必須是函數參數列表中的最後一個參數
+    function example(a, b, ...rest) {
+      console.log('a:', a);
+      console.log('b:', b);
+      console.log('rest:', rest);
+    }
+
+    example(1, 2, 3, 4, 5); 
+
+    // rest 參數也可以與其他參數一起使用
+    const numbers = [1, 2, 3, 4, 5];
+    const [first, second, ...restNumbers] = numbers;       // 請注意到，這次的 ... 是在陣列解構賦值中使用的 rest 運算子
+    console.log('First:', first);           // First: 1
+    console.log('Second:', second);         // Second: 2
+    console.log('Rest of numbers:', restNumbers);   // 剩下全部打包
+    
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 函數 (Functions)</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    let input = "123";
+    let number = parseInt(input);
+
+    console.log('number + 1:', number + 1);   // 124
+
+    console.log('input + 1:', input + 1);     
+    // "1231", 通常，這不是我們想要的結果，因為 input 是字串，使用 + 運算符會進行字串連接，而不是數字加法。
+
+    let invalidNumber = "abc";
+    let result = parseInt(invalidNumber);
+    console.log('result:', result);     // NaN
+
+    if (isNaN(result)) {
+      console.log("無效的數字");
+    } else {
+      console.log(result + 1);
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 值與參考型別的差別 (2)</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    
+    "abc";
+    "use strict";
+
+    let x = { count: 1 };
+    let y = x;      // y 是 x 的參考，兩者指向同一個物件
+
+    function change(obj) {
+      obj.count = 99;
+    }
+
+    change(x);
+    console.log(x.count);
+    console.log(y.count);    // y 也被改變了，因為 x 和 y 指向同一個物件
+
+    let a = 1;
+    change(a);         // 傳遞 a 的值，因為 a 是基本型別
+    console.log(a);    // a 沒有被改變，因為 change 函數內部修改的是參數 obj 的 count 屬性，而 a 是基本型別，不會被改變
+
+  </script>
+</body>
+
+</html>

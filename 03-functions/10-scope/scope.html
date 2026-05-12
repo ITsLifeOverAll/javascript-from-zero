@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sandbox</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 作用域 (Scope)</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    function outer() {
+      let a = 1;    // a 是 outer 函數的局部變數 (local variable)，只能在 outer 函數內部訪問
+      console.log("outer a: ", a);
+    }
+
+    outer();
+    console.log("a: ", a);    // a 是 outer 函數的局部變數，無法在外部訪問，會報錯 ReferenceError: a is not defined
+
+    {
+      let b = 2;    // b 是這個 block 的局部變數，只能在這個 block 內部訪問
+      console.log("block b: ", b);
+
+      {
+        let c = 3;    // c 是這個 block 的局部變數，只能在這個 block 內部訪問
+        console.log("inner block c: ", c);
+
+        console.log("block b in inner block: ", b);    // b 是外層 block 的變數，可以在內層 block 訪問
+      }
+    }
+
+    // 離開了變數的作用域，就無法訪問該變數了. 
+    console.log("b: ", b);    // b 是 block 的局部變數，無法在外部訪問，會報錯 ReferenceError: b is not defined
+  </script>
+
+</body>
+
+</html>

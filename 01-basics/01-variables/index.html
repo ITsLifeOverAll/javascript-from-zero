@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 變數與常數</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    console.log("Hello World");
+
+    // -- 變數宣告與使用 
+    let a = 1;
+    console.log(a);
+
+    // 變數可以被重新給值
+    a = 10; 
+    console.log(a);
+    
+    // 變數 b 尚未宣告, 會報錯 ReferenceError: b is not defined
+    console.log("b: ", b);    
+
+    // 字串變數
+    let name = "John";
+    console.log(name);
+
+    name = "Jane";
+    console.log(name);
+
+    // 布林變數, true 或 false
+    let isActive = true;
+    console.log("isActive: ", isActive);
+
+    // -- 常數宣告與使用, 常數不可以被重新賦值
+    const x = 10;
+    // x = 20;    // TypeError: Assignment to constant variable.
+    console.log(x);
+
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 使用陣列做成 Queue</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+  
+  <script>
+    // 宣告一個空陣列作為 Queue - 先進先出 (FIFO)
+    const queue = [];
+
+    // 入隊 (enqueue)
+    queue.push(1);
+    queue.push(2);
+    queue.push(3);
+    console.log('Queue after enqueue:', JSON.stringify(queue)); // [1, 2, 3]
+
+    // 出隊 (dequeue)
+    const dequeued = queue.shift();
+    console.log('Dequeued element:', dequeued); // 1
+    console.log('Queue after dequeue:', JSON.stringify(queue)); // [2, 3]
+
+    // 宣告一個 Queue - 後進先出 (LIFO) - Stack (堆疊)
+    const stack = [];
+    // 入棧 (push)
+    stack.push(1);
+    stack.push(2);
+    stack.push(3);  
+    console.log('Stack after push:', JSON.stringify(stack)); // [1, 2, 3]
+    // 出棧 (pop)
+    const popped = stack.pop();
+    console.log('Popped element:', popped); // 3  
+    console.log('Stack after pop:', JSON.stringify(stack)); // [1, 2]
+    
+    // peek 查看
+    console.log('Peek Stack (0):', stack[0]); 
+    console.log('Peek Stack (lastest element):', stack[stack.length - 1]);
+
+  </script>
+</body>
+
+</html>

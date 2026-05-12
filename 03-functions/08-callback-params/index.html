@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 帶參數的回呼函數 (Callback Function)</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    // 回呼函數 (Callback Function) 可以帶參數，這些參數由 "呼叫" 回呼函數的函數提供
+    function callWithValue(func) {
+      let value = Math.floor(Math.random() * 100);    // 產生一個 0 到 99 的隨機整數
+      func(value);    // 呼叫回呼函數並傳入參數
+    }
+
+    for (let i = 0; i < 5; i++) {
+      callWithValue((val) => console.log(`回呼函數被呼叫了! 傳入的值是: ${val}`));
+    }
+  </script>
+</body>
+
+</html>

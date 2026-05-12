@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - reduce</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    const numbers = [1, 2, 3, 3, 4, 5, 5];
+    
+    // reduce 方法會對陣列中的每個元素執行一個 reducer 函數，將其結果匯總為單一的值
+    // reduce 方法接受兩個參數：reducer 函數和初始值 (initialValue)
+    // reducer 函數接受四個參數：累加器 (accumulator)、當前值 (currentValue)、當前索引 (currentIndex)、原陣列 (array)
+    const sum = numbers.reduce((accumulator, currentValue) => accumulator + currentValue, 0);
+    console.log('Sum:', sum); // Sum: 23
+    
+    // const numbers = [1, 2, 3, 3, 4, 5, 5];
+    // reduce 可以用來實現更複雜的邏輯，例如計算陣列中每個元素出現的次數
+    const countOccurrences = numbers.reduce((acc, number) => {
+          acc[number] = (acc[number] ?? 0) + 1;
+          return acc;
+        }, {});
+    console.log('Count occurrences:', countOccurrences); // Count occurrences: { '1': 1, '2': 1, '3': 2, '4': 1, '5': 2 }
+
+    // reduce 還可以用來創建新的資料結構，例如將一個陣列轉換為一個物件
+    // reduce 很常用來做「索引化」資料，例如將一個物件陣列轉換為一個以某個屬性值為鍵的物件
+    const products = [
+      { name: 'Laptop', price: 30000 },
+      { name: 'Mouse', price: 800 },
+      { name: 'Keyboard', price: 1500 }
+    ];
+    const productMap = products.reduce((acc, product) => {
+      acc[product.name] = product.price;
+      return acc;
+    }, {});
+    console.log('Product map:', productMap); // Product map: { Laptop: 30000, Mouse: 800, Keyboard: 1500 }
+    
+  </script>
+</body>
+
+</html>

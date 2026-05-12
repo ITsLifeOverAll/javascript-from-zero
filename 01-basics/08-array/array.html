@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 陣列簡介</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+  
+  <script>
+    // 1. 宣告一個空陣列
+    const emptyArray = [];
+    console.log('Empty Array:', emptyArray); // []
+
+    const emptyArray2 = new Array(); // 也可以使用 Array 建構子來宣告空陣列，不建議，直接使用 [] 更簡潔
+
+    // emptyArray 是一個常數，固定指向這個陣列，因此不能重新賦值給 emptyArray，但我們可以修改陣列的內容，例如添加元素
+    // emptyArray = [];     // 這行會導致錯誤，因為 emptyArray 是 const 宣告的常數，不能重新賦值
+    emptyArray.push(1);     // 這行是合法的，因為我們沒有重新賦值給 emptyArray，而是修改了陣列的內容
+
+    // 2. 宣告一個包含元素的陣列
+    const numbers = [1, 2, 3, 4, 5];
+    console.log(numbers); // [1, 2, 3, 4, 5]
+
+    // 3. 使用陣列方法 - push
+    numbers.push(6);
+    console.log('After push:', numbers); // [1, 2, 3, 4, 5, 6]
+
+    // 4. 使用陣列方法 - pop
+    const lastElement = numbers.pop();
+    console.log('Popped Element:', lastElement); // 6
+    console.log('After pop:', numbers); // [1, 2, 3, 4, 5]
+
+    const shiftedElement = numbers.shift();
+    console.log('Shifted Element:', shiftedElement); // 1
+    console.log('After shift:', numbers); // [2, 3, 4, 5]
+
+    // 5. 使用陣列的索引
+    console.log('First Element:', numbers[0]); // 2, 索引從 0 開始
+    console.log('Third Element:', numbers[2]); // 4
+    console.log('Last Element:', numbers[numbers.length - 1]);    // 5
+    console.log('Last Element:', numbers[-1]);                    // undefined, JavaScript 不支持負索引
+    console.log('Last Element:', numbers[numbers.length]);        // undefined, 因為索引超出範圍
+
+    // 6. 陣列的動態特性
+    numbers[6] = 10; // 直接指定索引，會自動擴展陣列
+    console.log('After assigning to index 6:', numbers); // [2, 3, 4, 5, <1 empty item>, <1 empty item>, 10]
+    
+    // 未給值的索引會被視為空項目 (empty item)，實際上這些索引是存在的，只是沒有定義值. 
+    console.log('7th Element (index 6):', numbers[6]); // 10, 因為這是空項目
+  </script>
+</body>
+
+</html>

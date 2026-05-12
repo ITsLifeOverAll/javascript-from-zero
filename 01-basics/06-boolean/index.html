@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 布林常用運算</h1>
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+  
+  <script>
+    // 布林變數, true 或 false, 預設是 false
+    let isActive = true;
+    console.log("isActive: ", isActive);
+
+    // 邏輯運算子
+    let a = true;
+    let b = false;
+    console.log("a: ", a);
+    console.log("b: ", b);
+
+    console.log("a && b: ", a && b);  // AND 運算, 只有 a 和 b 都為 true 時才為 true
+    console.log("a || b: ", a || b);  // OR 運算, 只要 a 或 b 有一個為 true 就為 true
+    console.log("!a: ", !a);           // NOT 運算, 將 a 的值取反
+    console.log('');     // 在 console 上空一行
+
+    // 比較運算子
+    let x = 10;
+    console.log("x: ", x);
+    console.log("x > 5: ", x > 5);    // 大於
+    console.log("x < 20: ", x < 20);  // 小於
+    console.log("x >= 10: ", x >= 10); // 大於或等於
+    console.log("x <= 15: ", x <= 15); // 小於或等於
+    
+    console.log("x == '10': ", x == '10'); // 等於, 會進行類型轉換
+    console.log("x === '10': ", x === '10'); // 全等於, 不會進行類型轉換
+    
+    console.log("x != 5: ", x != 5);   // 不等於, 會進行類型轉換
+    console.log("x !== 5: ", x !== 5); // 不全等於, 不會進行類型轉換
+  </script>
+</body>
+
+</html>

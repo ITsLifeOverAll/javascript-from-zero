@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 回呼函數 (Callback Function)</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    // 回呼函數 (Callback Function) 是指將一個函數作為參數傳遞給另一個函數，並在特定事件或條件發生時被呼叫
+    // 要注意的是，你傳一個函數當參數，而不是呼叫它，所以不要加上括號 ()，否則你是傳遞「函數的執行結果」，而不是「函數本身」
+
+    // 函數參數傳入後，是否會被呼叫 0 到 多次，取決於函數內部的實作邏輯
+    function maybeCallFunction(func) {
+      let random = Math.random() < 0.5;   // 隨機決定是否呼叫傳入的函數
+      if (random) {
+        func(); // 呼叫傳入的函數
+      }
+    }
+
+    for (let i = 0; i < 5; i++) {
+      maybeCallFunction(() => console.log("回呼函數被呼叫了!"));
+    }
+    console.log('');
+
+    for (let i = 0; i < 5; i++) {
+      console.log(`第 ${i + 1} 次呼叫 maybeCallFunction:`);
+      maybeCallFunction(() => console.log(`回呼函數被呼叫了! 第 ${i + 1} 次`));
+    }
+    console.log('');
+
+  </script>
+</body>
+
+</html>

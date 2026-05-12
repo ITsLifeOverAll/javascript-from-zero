@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - Null 與 Undefined</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+  
+  <script>
+    // null 代表沒有值，用來表示變數已經被給值，但目前沒有任何有效的資料, 是「空值」
+    let a = null;
+    console.log("a: ", a); // a: null
+
+    // undefined 代表變數已定義了, 但尚未給值, 是「未定義」
+    let b;  
+    console.log("b: ", b); // b: undefined
+
+    // 比較運算
+    console.log("a == b: ", a == b);    // true，因為 null 和 undefined 在非嚴格比較 (轉型後再比較) 中被視為相等
+    console.log("a === b: ", a === b);  // false，因為 null 和 undefined 在嚴格比較中被視為不同類型
+
+    console.log("typeof a: ", typeof a);  // object，這是 JavaScript 的一個歷史遺留問題
+    console.log("typeof b: ", typeof b);  // undefined
+
+    // null: 是一個表示「空值」的特殊值，表示變數已經被賦值，但目前沒有任何有效的資料
+    // undefined: 是一個表示「未定義」的特殊值，表示變數已經被宣告，但尚未被賦值
+  </script>
+</body>
+
+</html>

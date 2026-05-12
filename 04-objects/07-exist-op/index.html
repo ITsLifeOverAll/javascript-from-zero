@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - ?. 與 ?? 運算子</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script type="module">
+    let person = {
+      name: "John",
+      age: 30,
+      isMarried: false
+    };
+    console.log(person?.name);              // John
+    console.log(person?.address?.street);         // undefined
+    console.log(person?.address?.street ?? "No street information"); // No street information
+
+    let height = person?.height ?? 170;
+    console.log(height);    // 170
+  </script>
+</body>
+
+</html>

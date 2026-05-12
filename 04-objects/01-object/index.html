@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 物件</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    // 某個人的資料，包含姓名、年齡、是否已婚等資訊，可以用變數來儲存
+    let name = "John";
+    let age = 30;
+    let isMarried = false;
+
+    console.log(name); // John
+    console.log(age); // 30
+    console.log(isMarried); // false
+
+    // 物件（Object）就是把多個相關資料 / 行為，組合成一個整體。
+    let person = {
+      name: "John",
+      age: 30,
+      isMarried: false
+    };
+    console.log(person); // { name: 'John', age: 30, isMarried: false }
+    console.log();
+
+    console.log(person.name); // John
+    console.log(person.age); // 30  
+    console.log(person.isMarried); // false
+
+    // 修改屬性
+    person.age = 31;
+
+    // 新增屬性
+    person.city = "Taipei";
+
+    // 使用另一種存取方式, 陣列方式存取屬性
+    console.log(person["name"]);
+
+    // 不存在的屬性
+    console.log(person.height);     // undefined
+
+  </script>
+</body>
+
+</html>

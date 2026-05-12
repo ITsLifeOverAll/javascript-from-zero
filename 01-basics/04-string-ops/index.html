@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 字串運算</h1>
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    // 字串宣告
+    let firstName = "John";
+    
+    // 使用單引號或雙引號宣告字串都是合法的，選擇哪一種取決於個人喜好或是需要在字串中包含特定的引號
+    let lastName = 'Doe';
+
+    // 字串串接
+    let fullName = firstName + " " + lastName;  // 使用 + 進行字串串接
+    console.log("Full Name: ", fullName);
+
+    // 字串長度
+    console.log("Full Name Length: ", fullName.length);
+
+    // 字串切割
+    let names = fullName.split(" ");  // 使用空格切割字串，產出一個陣列
+    console.log("Names: ", names);
+
+    // 字串替換
+    let newFullName = fullName.replace("John", "Jane");  // 使用 replace 替換字串中的內容, 只是替換第一個匹配到的 "John"
+    console.log("New Full Name: ", newFullName);
+
+    // 字串轉大寫和小寫
+    console.log("Full Name Uppercase: ", fullName.toUpperCase());
+    console.log("Full Name Lowercase: ", fullName.toLowerCase());
+
+    // 字串的其它常用方法
+    console.log("Does Full Name include 'John'? ", fullName.includes("John"));
+    // fullName.
+
+    // 字串與其它型別的變數 / 常數的串接
+    let age = 30;
+    let info = fullName + " is " + age + " years old.";  // 使用 + 進行字串與數字的串接，數字會自動轉換為字串
+    console.log("Info: ", info);
+
+    firstName = "   John   ";
+    console.log("Trimmed First Name: ", firstName.trim());  // 使用 trim 去除字串前後的空白
+
+    console.log("5" + 1);  // 字串 "5" 與數字 1 進行串接，結果是字串 "51"
+    console.log("5" - 1);  // 字串 "5" 與數字 1 進行減法運算，字串 "5" 會被自動轉換為數字 5，結果是數字 4
+  </script>
+</body>
+
+</html>

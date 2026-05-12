@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 函數表達式 (Function Expression)</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    // 函數表達式 (Function Expression) 是將一個「函數」賦值給一個變數
+    const add = function (a, b) {
+      return a + b;
+    };
+
+    console.log("add(2, 3): ", add(2, 3));    // add(2, 3): 5
+
+    // 函數表達式也可以是具名函數 (Named Function Expression)，即函數有自己的名字，但這個名字只能在函數內部使用
+    // factorial 意思：階乘，階乘是指一個正整數 n 的階乘是所有小於或等於 n 的正整數的積，記作 n!，例如 5! = 5 * 4 * 3 * 2 * 1 = 120
+    const factorial = function fact(n) {
+      if (n === 0) {
+        return 1;
+      } else {
+        return n * fact(n - 1);    // 在這裡可以使用 fact 來遞迴呼叫自己
+      }
+    };
+
+    console.log("factorial(5): ", factorial(5));    // factorial(5): 120
+
+    console.log('typeof add: ', typeof add);    // typeof add: function
+    console.log('typeof factorial: ', typeof factorial);    // typeof factorial: function
+    console.log('typeof fact: ', typeof fact);    // typeof fact: undefined，fact 是函數內部的名字，在外部無法訪問
+  </script>
+</body>
+
+</html>

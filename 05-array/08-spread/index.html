@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - spread (...) 擴展運算子</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    // spread 語法（...）允許我們將陣列或物件展開成單獨的元素或屬性 (展開)
+    const numbers = [1, 2, 3];
+    const moreNumbers = [...numbers, 4, 5];     // [ 1, 2, 3, 4, 5 ]
+    console.log('More numbers:', moreNumbers);    // More numbers: [1, 2, 3, 4, 5]
+
+    // spread 也可以用於物件
+    const person = { name: 'Alice', age: 30 };
+    const updatedPerson = { ...person, age: 31 };    // age 屬性會被新的值覆蓋
+    console.log('Updated person:', updatedPerson);
+
+    // spread 可以用於函數調用，將陣列展開成單獨的參數
+    const nums = [1, 2, 3];
+    const maxNum = Math.max(...nums);     // 等同於 Math.max(1, 2, 3)
+    console.log('Max number:', maxNum);   // Max number: 3
+    
+    // spread 也可以用於合併陣列或物件
+    const fruits = ["apple", "banana"];
+    const drinks = ["tea", "coffee"];
+
+    const shoppingList = [...fruits, ...drinks];
+    console.log(shoppingList);     // ["apple", "banana", "tea", "coffee"]
+    
+  </script>
+</body>
+
+</html>

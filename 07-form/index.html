@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>註冊表單</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="register-card">
+    <h1>註冊表單</h1>
+    <p class="form-intro">建立你的帳號，開始使用這個練習頁面。</p>
+
+    <form action="#" method="post" novalidate>
+      <div class="form-group">
+        <label for="username">帳號名稱</label>
+        <input type="text" id="username" name="username" placeholder="請輸入帳號名稱" autocomplete="off" required>
+        <p id="username-error" class="error-msg"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="請輸入 Email" required>
+        <p id="email-error" class="error-msg"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="password">密碼</label>
+        <input type="password" id="password" name="password" placeholder="請輸入密碼" required>
+        <p id="password-error" class="error-msg"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm-password">確認密碼</label>
+        <input type="password" id="confirm-password" name="confirmPassword" placeholder="請再次輸入密碼" required>
+        <p id="confirm-password-error" class="error-msg"></p>
+      </div>
+
+      <div class="button-row">
+        <button type="submit">註冊</button>
+        <button type="reset">重設</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // 檢查欄位
+    // username: 必填，至少 3 個字元
+    // email: 必填，必須符合 email 格式
+    // password: 必填，至少 6 個字元
+    // confirmPassword: 必填，必須與 password 欄位相同
+    // 如果欄位驗證失敗，顯示錯誤訊息在對應的欄位下方
+    // 如果欄位驗證成功，顯示註冊成功的訊息在 console 中，並使用 alert 彈出註冊成功的訊息
+
+    const form = document.querySelector('form');
+    const usernameInput = document.getElementById('username');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirm-password');
+    const errorMsgs = document.querySelectorAll('.error-msg');
+    const usernameError = document.getElementById('username-error');
+    const emailError = document.getElementById('email-error');
+    const passwordError = document.getElementById('password-error');
+    const confirmPasswordError = document.getElementById('confirm-password-error');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // 清空所有錯誤訊息
+      errorMsgs.forEach(p => p.textContent = '');
+
+      let isValid = true;
+
+      // 驗證 username
+      if (usernameInput.value.trim().length === 0) {
+        usernameError.textContent = '帳號名稱為必填';
+        isValid = false;
+      } else if (usernameInput.value.trim().length < 3) {
+        usernameError.textContent = '帳號名稱至少需要 3 個字元';
+        isValid = false;
+      }
+
+      // 驗證 email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (emailInput.value.trim().length === 0) {
+        emailError.textContent = 'Email 為必填';
+        isValid = false;
+      } else if (!emailRegex.test(emailInput.value.trim())) {
+        emailError.textContent = '請輸入有效的 Email 格式';
+        isValid = false;
+      }
+
+      // 驗證 password
+      if (passwordInput.value.length === 0) {
+        passwordError.textContent = '密碼為必填';
+        isValid = false;
+      } else if (passwordInput.value.length < 6) {
+        passwordError.textContent = '密碼至少需要 6 個字元';
+        isValid = false;
+      }
+
+      // 驗證 confirmPassword
+      if (confirmPasswordInput.value.length === 0) {
+        confirmPasswordError.textContent = '確認密碼為必填';
+        isValid = false;
+      } else if (confirmPasswordInput.value !== passwordInput.value) {
+        confirmPasswordError.textContent = '確認密碼與密碼不相符';
+        isValid = false;
+      }
+
+      // 全部通過
+      if (isValid) {
+        console.log('註冊成功！');
+        alert('註冊成功！');
+      }
+    });
+  </script>
+</body>
+</html>

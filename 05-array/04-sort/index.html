@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - sort</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+
+  <script>
+    // sort 方法會對陣列進行排序，預設是按照字串的 Unicode 編碼順序進行排序
+    const numbers = [5, 20, 9, 1];
+    numbers.sort();
+    console.log('Sorted numbers (default):', numbers);
+
+    const fruits = ['apple', 'banana', 'cherry', 'watermelon', 'grape'];
+    fruits.sort();
+    console.log('Sorted fruits:', fruits);
+
+    // 如果要按照數字大小排序，需要提供一個比較函數
+    // a, b: 代表陣列中的前後兩個元素
+    // 當比較函數返回負值時，小的排前面 (升序) 例: [1, 2, 3] => 1 - 2 = -1 (a < b)
+    // 返回正值時，大的排前面 (降序)
+    // 返回 0 時，a 和 b 的位置不變
+    const sortedNumbers = [5, 2, 9, 1, 5, 6].sort((a, b) => b - a);
+    console.log('Sorted numbers (numeric):', sortedNumbers); // Sorted numbers (numeric): [9, 6, 5, 5, 2, 1]
+
+    // 陣列中的元素如果是物件，可以根據物件的屬性來排序
+    const users = [
+      { name: 'John', age: 30 },
+      { name: 'Mary', age: 25 },
+      { name: 'Bob', age: 35 }
+    ];
+
+    users.sort((a, b) => a.age - b.age);
+    console.log('Sorted users by age:', users);
+
+  </script>
+</body>
+
+</html>

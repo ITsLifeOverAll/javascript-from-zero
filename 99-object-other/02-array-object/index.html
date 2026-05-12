@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - 陣列是物件的特殊形式</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      become-architect.com
+    </a>
+  </footer>
+  
+  <script>
+    let arr = [1, 2, 3, 4, 5];
+    console.log("type of arr:", typeof arr);    // "object"
+    console.log("arr length:", arr.length);     // 5
+
+    console.log("arr[0]:", arr[0]);             // 1
+    console.log("arr['0']:", arr['0']);         // 1, 陣列的索引也是物件的屬性
+
+    let obj = { name: "Alice", age: 30 };
+    console.log("type of obj:", typeof obj);      // "object"
+    console.log("length of obj:", obj.length);    // undefined, 因為物件沒有 length 屬性
+    console.log("obj.name:", obj.name);           // "Alice"
+    console.log("obj.age:", obj.age);             // 30
+
+    // 物件屬性也可以用字串索引方式存取, 在 vue, react 等框架中很常見
+    console.log("obj['name']:", obj['name']);     // "Alice"
+    console.log("obj['age']:", obj['age']);       // 30
+
+    
+  </script>
+</body>
+
+</html>

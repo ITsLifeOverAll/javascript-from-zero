@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>成為架構師</title>
+</head>
+
+<body>
+  <h1>我們的 Javascript 程式 - ==, ===, !!</h1>
+  <p>請打開控制台 (console) 查看結果</p>
+
+  <footer style="margin-top: 40px; font-size: 14px; color: gray;">
+    <hr>
+    範例來源：
+    <a href="https://become-architect.com" target="_blank">
+      成為架構師 become-architect.com
+    </a>
+  </footer>
+  
+  <script>
+    // 1. == 與 === 的比較
+    console.log('1 == "1":', 1 == "1");         // true, 因為 == 會進行類型轉換
+    console.log('1 === "1":', 1 === "1");       // false, 因為 === 不會進行類型轉換
+
+    // 2. null 與 undefined 的比較
+    console.log('null == undefined:', null == undefined);         // true, 因為 == 認為它們相等
+    console.log('null === undefined:', null === undefined);       // false, 因為它們是不同的類型
+
+    // JavaScript 的 == 運算會自動進行類型轉換，很多時候會造成一些意想不到的結果
+    // 因此在比較時，建議使用 === 來避免類型轉換帶來的問題
+  </script>
+</body>
+
+</html>
